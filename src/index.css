@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-700;
+  }
+  
+  body {
+    @apply bg-dark-primary text-dark-text;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-morphism {
+    @apply bg-dark-secondary/50 backdrop-blur-xl border border-dark-border/50;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-dark-accent/20 hover:border-dark-accent/30 hover:-translate-y-1;
+  }
+  
+  .btn-primary {
+    @apply bg-dark-accent hover:bg-dark-accent/90 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:shadow-dark-accent/30 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-dark-card hover:bg-dark-card/80 text-dark-text px-4 py-2 rounded-lg font-medium transition-all duration-200 border border-dark-border hover:border-dark-accent/50 active:scale-95;
+  }
+  
+  .input-field {
+    @apply bg-dark-input border border-dark-border rounded-lg px-4 py-2 text-dark-text placeholder-dark-muted focus:outline-none focus:ring-2 focus:ring-dark-accent/50 focus:border-dark-accent transition-all duration-200;
+  }
+  
+  .code-block {
+    @apply bg-dark-input border border-dark-border rounded-lg p-4 font-mono text-sm overflow-auto;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-dark-accent to-purple-500 bg-clip-text text-transparent;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #1e293b;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 4px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Mobile-specific utilities */
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    h1 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+    
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+    
+    .glass-morphism {
+      backdrop-filter: blur(12px);
+    }
+    
+    .input-field {
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+    
+    .btn-primary, .btn-secondary {
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+    }
+  }
+  
+  /* Touch-friendly targets */
+  @media (hover: none) and (pointer: coarse) {
+    button, .btn-primary, .btn-secondary {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    select, input, textarea {
+      min-height: 44px;
+    }
+  }
+}

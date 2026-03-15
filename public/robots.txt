@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://datamorph.dev/sitemap.xml
+
+# Block common bot paths
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /dist/
+Disallow: /*.json$
+Disallow: /*.js$
+Disallow: /*.ts$
+Disallow: /*.tsx$
+Disallow: /*.jsx$
+
+# Allow important assets
+Allow: /assets/
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /favicon-*.png
+Allow: /site.webmanifest
+Allow: /screenshot*.png
+Allow: /og-image.png
+Allow: /twitter-image.png
+
+# Crawl delay (optional)
+Crawl-delay: 1
